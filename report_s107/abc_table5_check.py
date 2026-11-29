@@ -360,7 +360,7 @@ def caption(nos, head):
     parts = []
     for k, no in enumerate(nos):
         x = R.loc[no]
-        extra = " (признак удалён фильтром RSD QC; m/z исправлен с 249.0923, MSI 4)" if no == 8 else ""
+        extra = " (признак удалён фильтром RSD QC; m/z по исходной таблице, в табл. 5 статьи ABC — 249.0923; MSI 4)" if no == 8 else ""
         parts.append(f"{'абвгдежзиклмн'[k]} — № {no}, {RU[no]}{extra}")
     return (head + " Номера соответствуют табл. 5 статьи ABC: " + "; ".join(parts) + ". Показаны log2-интенсивности "
             "после коррекции серий по QC и нормализации PQN; открытые символы — значения, не обнаруженные MS-DIAL и "

@@ -1,2 +1,2 @@
 comparison,q<FDR_PQN,q<FDR_MSTUS,overlap,jaccard,findings_PQN,findings_MSTUS,findings_overlap,rho_log2FC,log2FC_shift,q_without_lowdilution,overlap_with_main,findings_without_lowdilution,findings_overlap_main,panel_AUC_PQN,panel_AUC_MSTUS,n_without_lowdilution,panel_AUC_without_lowdilution
-BC_vs_Control,918,997,807,0.7283393501805054,582,607,503,0.9991609703996465,-0.22313617790189955,839,801,603,534,0.99296875,0.991953125,61/40,0.9910040983606556
+BC_vs_Control,918,997,807,0.7283393501805054,580,607,503,0.9991609703996464,-0.2231361779018995,840,802,602,533,0.99296875,0.991953125,61/40,0.9910040983606556

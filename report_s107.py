@@ -42,7 +42,7 @@ S266_T2 = [("11-Oxoetiocholanolone glucuronide", 498.2697, 11.05, 10.73),
            ("LysoPC(16:0)", 496.3397, 16.71, None)]
 
 
-VERSION, VERSION_DATE = "v2", "2026-11-12"
+VERSION, VERSION_DATE = "v3", "2026-11-29"
 
 
 def load():
@@ -261,8 +261,12 @@ def main():
     ct = [[int((pep & up).sum()), int((~pep & up).sum())], [int((pep & ~up).sum()), int((~pep & ~up).sum())]]
     fisher = stats.fisher_exact(ct)
     mv = pd.read_csv(RES / "multivariate_CV.csv")
-    version = pd.DataFrame({"field": ["version", "date", "changes vs v1"], "value": [
+    version = pd.DataFrame({"field": ["version", "date", "changes vs v2", "changes v1 -> v2"], "value": [
         VERSION, VERSION_DATE,
+        "No. 63: analysed sample is 81T (previously labelled 14T), age 48 years (was 61); statistics recomputed from the "
+        "saved processed matrix (rerun_stats_s107.py; preprocessing does not depend on age): q < 0.05 918 (unchanged), "
+        "findings 582 -> 580 (N-(2-furoyl)glycine and m/z 430.2645 @ 8.04 min no longer meet q < 0.05); mummichog "
+        "leukotriene metabolism q = 0.034.",
         "1) Finding rule: if a compound is not detected in any control, the comparison of high- vs low-index controls is "
         "undefined (p = NaN) and the criterion is considered met (column finding_via_ctrl_not_detected); "
         "2) categories transferred from report Table 20 / ABC annotations are kept only when confirmed by data "

@@ -1,4 +1,4 @@
-feature,mz,rt_min,annotation,compound_category
+,mz,rt_min,annotation,compound_category
 4.045_151.03896_4-(Acetyloxy)-3-methoxybenzoic acid,151.03896,4.045,4-(Acetyloxy)-3-methoxybenzoic acid,annotated (high score)
 3.578_151.03897_4-(Acetyloxy)-3-methoxybenzoic acid,151.03897,3.578,4-(Acetyloxy)-3-methoxybenzoic acid,annotated (high score)
 3.464_152.03445_low score: 3-(Ethoxycarbonyl)-4-methyl-1H-pyrrole-2-carboxylic acid,152.03445,3.464,3-(Ethoxycarbonyl)-4-methyl-1H-pyrrole-2-carboxylic acid,putative (low score)
@@ -25,7 +25,6 @@ feature,mz,rt_min,annotation,compound_category
 "9.936_168.10202_low score: 3,3-Diethylpyridine-2,4(1H,3H)-dione",168.10202,9.936,"3,3-Diethylpyridine-2,4(1H,3H)-dione",putative (low score)
 3.877_169.04953_Vanillic acid,169.04953,3.877,Vanillic acid,food
 8.091_169.1223_low score: 2-(1-Hydroxycyclohexyl)butanoic acid,169.1223,8.091,2-(1-Hydroxycyclohexyl)butanoic acid,putative (low score)
-1.82_170.04477_N-(2-Furoyl)glycine,170.04477,1.82,N-(2-Furoyl)glycine,annotated (high score)
 10.257_170.05989_2-(1H-Pyrrol-1-yl)benzoic acid,170.05989,10.257,2-(1H-Pyrrol-1-yl)benzoic acid,annotated (high score)
 2.931_172.09685_low score: 1-Acetylpiperidine-2-carboxylic acid,172.09685,2.931,1-Acetylpiperidine-2-carboxylic acid,putative (low score)
 2.827_172.097_low score: 1-Acetamidocyclopentane-1-carboxylic acid,172.097,2.827,1-Acetamidocyclopentane-1-carboxylic acid,putative (low score)
@@ -300,6 +299,7 @@ feature,mz,rt_min,annotation,compound_category
 8.682_311.07047_low score: 5-[[5-(4-Methoxyphenyl)-2-furyl]methylene]barbituric acid,311.07047,8.682,5-[[5-(4-Methoxyphenyl)-2-furyl]methylene]barbituric acid,putative (low score)
 "8.372_311.15067_low score: 2-(Dimethylamino)-N-(1,5-dimethyl-3-oxo-2-phenyl-2,3-dihydro-1H-pyrazol-4-yl)acetamide",311.15067,8.372,"2-(Dimethylamino)-N-(1,5-dimethyl-3-oxo-2-phenyl-2,3-dihydro-1H-pyrazol-4-yl)acetamide",putative (low score)
 12.684_312.01941_5-Hydroxydiclofenac,312.01941,12.684,5-Hydroxydiclofenac,drug
+9.977_312.18063_low score: Talsupram,312.18063,9.977,Talsupram,putative (low score)
 9.184_312.19226_low score: Dienogest,312.19226,9.184,Dienogest,putative (low score)
 "10.477_312.21671_low score: Methanone, [1-(5-fluoropentyl)-1H-indol-3-yl](2,2,3,3-tetramethylcyclopropyl)-",312.21671,10.477,"Methanone, [1-(5-fluoropentyl)-1H-indol-3-yl](2,2,3,3-tetramethylcyclopropyl)-",putative (low score)
 "8.722_312.21738_low score: Methanone, [1-(5-fluoropentyl)-1H-indol-3-yl](2,2,3,3-tetramethylcyclopropyl)-",312.21738,8.722,"Methanone, [1-(5-fluoropentyl)-1H-indol-3-yl](2,2,3,3-tetramethylcyclopropyl)-",putative (low score)
@@ -539,6 +539,7 @@ feature,mz,rt_min,annotation,compound_category
 10.111_396.27481_low score: Fumifungin,396.27481,10.111,Fumifungin,putative (low score)
 9.282_397.22662_low score: Dinaciclib,397.22662,9.282,Dinaciclib,putative (low score)
 9.943_398.25397_low score: N-(3-((3-((3-Hydroxy-6-methylheptanoyl)oxy)-6-methylheptanoyl)oxy)-8-methylnonanoyl)serine,398.25397,9.943,N-(3-((3-((3-Hydroxy-6-methylheptanoyl)oxy)-6-methylheptanoyl)oxy)-8-methylnonanoyl)serine,putative (low score)
+"11.279_399.20151_low score: (1.beta.,2.alpha.,4.xi.,5.xi.,9.xi.,11.alpha.,12.alpha.,13.xi.,15.beta.)-1,2,4,11,12,14,15-Heptahydroxypicrasan-16-one",399.20151,11.279,"(1.beta.,2.alpha.,4.xi.,5.xi.,9.xi.,11.alpha.,12.alpha.,13.xi.,15.beta.)-1,2,4,11,12,14,15-Heptahydroxypicrasan-16-one",putative (low score)
 11.093_399.20181_low score: 6-[3-(1-Adamantyl)-4-hydroxyphenyl]-2-naphthalenecarboxylic acid,399.20181,11.093,6-[3-(1-Adamantyl)-4-hydroxyphenyl]-2-naphthalenecarboxylic acid,putative (low score)
 2.863_399.2128_low score: Resolvin D2,399.2128,2.863,Resolvin D2,putative (low score)
 8.319_399.22415_low score: Sunitinib,399.22415,8.319,Sunitinib,possible drug (low score)
@@ -620,7 +621,6 @@ feature,mz,rt_min,annotation,compound_category
 8.421_428.76636_Unknown,428.76636,8.421,Unknown,putative (low score)
 7.457_429.23874_low score: Trandolapril,429.23874,7.457,Trandolapril,putative (low score)
 8.777_430.23755_low score: Trp-Pro-Lys,430.23755,8.777,Trp-Pro-Lys,putative (low score)
-8.037_430.26447_low score: Mifepristone,430.26447,8.037,Mifepristone,putative (low score)
 11.863_430.29584_low score: Glycocholic acid,430.29584,11.863,Glycocholic acid,putative (low score)
 8.349_432.18576_low score: Benzyl 6-O-(4-carboxy-3-hydroxy-3-methylbutanoyl)-.beta.-D-glucopyranoside,432.18576,8.349,Benzyl 6-O-(4-carboxy-3-hydroxy-3-methylbutanoyl)-.beta.-D-glucopyranoside,putative (low score)
 7.827_432.25348_low score: Lys-Glu-Arg,432.25348,7.827,Lys-Glu-Arg,putative (low score)

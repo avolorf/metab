@@ -27,10 +27,10 @@
 - **Dilution.** Three samples had a PQN dilution factor < 0.2.
 
 **Univariate analysis.**
-- **Adjusted model.** 918 compounds had q < 0.05 (463 higher and 455 lower in BC). 582 of them met all finding criteria: 294 higher and 288 lower in BC. Twenty-five findings, all increased in BC, are not detected in any control and passed the index criterion under the revised rule.
+- **Adjusted model.** 918 compounds had q < 0.05 (462 higher and 456 lower in BC). 580 of them met all finding criteria: 293 higher and 287 lower in BC. Twenty-five findings, all increased in BC, are not detected in any control and passed the index criterion under the revised rule.
 - **Matched pairs.** The pair criterion used 23 pairs matched on age within sex.
-- **Normalization.** With MSTUS instead of PQN, 503 of the 607 MSTUS findings were also PQN findings.
-- **Most dilute samples.** Excluding the three most dilute samples (Nos. 24, 48, 106) kept 534 of the 582 findings.
+- **Normalization.** With MSTUS instead of PQN, 503 of the 607 MSTUS findings were also PQN findings (MSTUS comparison from the run before the age correction for No. 63; it requires the raw MS-DIAL table).
+- **Most dilute samples.** Excluding the three most dilute samples (Nos. 24, 48, 106) kept 533 of the 580 findings.
 - **Pathways.** Only leukotriene metabolism reached q < 0.05 (mummichog; q = 0.038 with a fixed random seed, 0.020–0.038 across seeds). The mummichog result depends on random permutations, so it is not interpreted.
 
 **Separation of the groups is almost complete.** The cross-validated top-5 panel gave AUC 0.993 ± 0.003 and PLS-DA 1.000 (both p = 0.001). The separation persisted in the subsets that control for the main confounders:
@@ -49,7 +49,7 @@ The two baseline models were weaker but not uninformative:
 - **Exogenous-signal index only:** AUC 0.80. The index is higher in controls, the opposite of its behaviour in s266, where it was highest in PC. This again indicates that it reflects sample collection rather than disease.
 
 **Composition of the BC signal.** Short peptides dominated the compounds increased in BC (Figure S107-4):
-- **Enrichment.** Library matches to di- and tripeptides were enriched among compounds increased in BC (75 of 463 vs 202 of 3,140 other compounds; odds ratio 2.8, Fisher's exact test p = 3 × 10⁻¹¹).
+- **Enrichment.** Library matches to di- and tripeptides were enriched among compounds increased in BC (75 of 462 vs 202 of 3,141 other compounds; odds ratio 2.8, Fisher's exact test p = 3 × 10⁻¹¹).
 - **Strongest signals.** Val-Leu (log₂FC 3.3, AUC 0.98) and m/z 244.1293 at 2.58 min (log₂FC 9.3, AUC 0.98, detected in 98% of BC vs 32% of control samples). The latter is annotated in report Table 20 as N-mevalonylcreatinine; its formula, C₁₀H₁₇N₃O₄, is also that of the dipeptide Gln-Pro, the alternative annotation given for the same feature in `res_annotated_2.csv`. Val-Leu formally fails the index criterion (controls with high and low index differ, p = 0.027) and is therefore not counted as a finding.
 - **Other peptides.** Glu-Ile-Val at 7.95 min (report annotation; log₂FC 3.8, AUC 0.87), Thr-Phe and Asn-Phe. The Glu-Ile-Val of the ABC article (m/z 360.2132 at 2.57 min) is a separate peak: it is not detected in any control and is detected in 80% of BC samples (log₂FC 6.1, AUC 0.90); it is a finding under the revised rule.
 
