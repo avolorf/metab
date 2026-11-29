@@ -1,12 +1,12 @@
 """Матрица соединений s107 из сохранённых результатов основного анализа (без исходной таблицы MS-DIAL).
 
 То же, что prepare_matrix.build(), но данные берутся из results_s107/tables основного анализа (ветка
-claude/metabolomics-hplc-ms-processing-ktvooo, коммит 97dffcb, версия v2):
+claude/metabolomics-hplc-ms-processing-ktvooo, версия v3: возраст № 63 — 48 лет):
   processed_log2_matrix.csv — матрица после фильтров, коррекции серий, PQN, импутации ½ минимума и log2 (пробы и QC);
   samples.csv               — метаданные проб и индекс экзогенного сигнала;
   features.csv              — фильтры, объединение ионов в соединения (представитель, ионы), категории.
 Проверка та же, что в prepare_matrix: число признаков на каждом шаге и основное сравнение РМП vs контроль
-(918 соединений с q < 0.05, 582 находки) должны совпасть, иначе расчёт останавливается.
+(918 соединений с q < 0.05, 580 находок) должны совпасть, иначе расчёт останавливается.
 Путь к копии ветки основного анализа — переменная S107_PIPELINE (по умолчанию ../metab).
 """
 import os
@@ -26,7 +26,7 @@ import pandas as pd                                  # noqa: E402
 from pipeline import config as C, features, stats as st   # noqa: E402
 
 EXPECTED = {"features": 12930, "after_detection": 5887, "after_rsd": 4730, "compounds": 3603,
-            "study": 104, "q_model": 918, "findings": 582}
+            "study": 104, "q_model": 918, "findings": 580}
 T = PIPE / "results_s107" / "tables"
 
 
