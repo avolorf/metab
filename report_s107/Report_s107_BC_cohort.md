@@ -31,7 +31,7 @@
 - **Matched pairs.** The pair criterion used 23 pairs matched on age within sex.
 - **Normalization.** With MSTUS instead of PQN, 503 of the 607 MSTUS findings were also PQN findings (MSTUS comparison from the run before the age correction for No. 63; it requires the raw MS-DIAL table).
 - **Most dilute samples.** Excluding the three most dilute samples (Nos. 24, 48, 106) kept 533 of the 580 findings.
-- **Pathways.** Only leukotriene metabolism reached q < 0.05 (mummichog; q = 0.038 with a fixed random seed, 0.020–0.038 across seeds). The mummichog result depends on random permutations, so it is not interpreted.
+- **Pathways.** Only leukotriene metabolism reached q < 0.05 (mummichog; q = 0.034 with the fixed random seed; 0.014–0.040 across 19 seeds, the only pathway with q < 0.05 for every seed). The mummichog result depends on random permutations, so it is not interpreted.
 
 **Separation of the groups is almost complete.** The cross-validated top-5 panel gave AUC 0.993 ± 0.003 and PLS-DA 1.000 (both p = 0.001). The separation persisted in the subsets that control for the main confounders:
 
