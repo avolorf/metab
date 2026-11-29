@@ -164,6 +164,9 @@ def main():
 
     # ---------------- 6. кандидаты (статистика), находки
     cur = pd.read_csv(T / "candidates_curated.csv", index_col=0)
+    for c in ["hmdb", "kegg", "name_en", "name", "category", "focus"]:
+        if c in cur:
+            cur[c] = cur[c].fillna("").astype(str)
     for name in C.COMPARISONS:
         r = res[name]
         for i, row in cur.iterrows():
