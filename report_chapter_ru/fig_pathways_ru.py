@@ -82,7 +82,8 @@ def main():
               loc="lower right", fontsize=7, frameon=False)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "tif", "svg", "pdf"):
-        fig.savefig(f"{OUT}.{ext}", dpi=600 if ext in ("png", "tif") else None, bbox_inches="tight")
+        fig.savefig(f"{OUT}.{ext}", dpi=600 if ext in ("png", "tif") else None, bbox_inches="tight",
+                    **({"pil_kwargs": {"compression": "tiff_lzw"}} if ext == "tif" else {}))
     plt.close(fig)
     print(f"{OUT}.png; лейкотриены: p = {pw['p-value'].iloc[-1]:.2g}, q = {pw.q_BH.iloc[-1]:.3f}")
 
