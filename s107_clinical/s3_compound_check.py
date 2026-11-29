@@ -281,6 +281,39 @@ def main():
         Sm.to_excel(w, sheet_name="Повтор с фильтрами", index=False)
         Lst.to_excel(w, sheet_name="Повтор, соединения", index=False)
         ps.to_excel(w, sheet_name="Пептиды, возраст", index=False)
+    # ---------------- блок Б (для МНОИ): S3 — поисковое описание с таблицей устойчивости
+    dl = ", ".join("№ " + s for s in drop3)
+    R = pd.DataFrame({
+        "соединение": T.compound, "m/z": T.mz.round(4), "RT, мин": T.rt_min.round(2),
+        "аннотация MS-DIAL (достоверность)": T.msdial_annotation.fillna("") + " (" + T.annotation_confidence.astype(str) + ")",
+        "проверка аннотации": T.annotation_check, "при МИРМП": T.direction_MIBC,
+        "обнаружено: МИРМП": T.det_MIBC, "НМИРМП": T.det_NMIBC, "контроль": T.det_Control,
+        "log2FC (9 vs 52)": T.log2FC.round(2), "95 % ДИ": [f"{a:.2f}; {b:.2f}" for a, b in zip(T.CI_low, T.CI_high)],
+        "q (9 vs 52)": T.q, "p перестановочный": T.p_permutation, "AUC": T.AUC.round(2),
+        f"log2FC без проб {dl} (6 vs 52)": rD.loc[T.compound, "log2FC"].round(2).to_numpy(),
+        f"p без проб {dl}": rD.loc[T.compound, "p"].to_numpy(),
+        f"q без проб {dl}": qD.loc[T.compound].to_numpy(),
+        "p без 1 крайней пробы МИРМП": T.p_without_1_extreme_MIBC, "p без 2 крайних": T.p_without_2_extreme_MIBC,
+        "p без 3 крайних": T.p_without_3_extreme_MIBC, "3 крайние пробы МИРМП": T.MIBC_most_extreme_3,
+        "ρ с индексом (104 пробы)": T.rho_index_104.round(2)})
+    note = pd.DataFrame({"примечание": [
+        "S3 (МИРМП, 9, против НМИРМП, 52) — поисковое описание, не самостоятельный вывод.",
+        f"Модель: log2 ~ подгруппа + пол + возраст + индекс; BH по {len(keepB)} соединениям блока Б; перестановочный тест — 10 000 перестановок меток.",
+        f"28 соединений с q < 0,05. Без трёх проб МИРМП с наиболее нетипичным профилем ({dl}; они же крайние в большинстве "
+        f"из 28 соединений) соединений с q < 0,05 нет: {len(sigD)} из {len(keepB)}.",
+        "После исключения 1, 2 и 3 крайних проб МИРМП p < 0,05 сохраняют "
+        + ", ".join(str(int((T[f'p_without_{k}_extreme_MIBC'] < 0.05).sum())) for k in (1, 2, 3)) + " из 28 соединений.",
+        "Аннотации MS-DIAL низкой достоверности; лекарства и процедурные вещества проверены по теоретическим m/z "
+        "(габапентин-лактам — признак приёма габапентина; «бис-трис-пропан», «гомохаррингтонин», «латанопрост этиламид» — m/z не совпадает).",
+        "«Пептидная» оценка в S3 без тех же трёх проб: см. лист «Пептидная оценка, возраст»."]})
+    R.to_csv(dB / "untargeted_S3_robustness.csv", index=False, encoding="utf-8-sig")
+    note.to_csv(dB / "untargeted_S3_robustness_note.csv", index=False, encoding="utf-8-sig")
+    rc.block_b_workbook(dB)
+    with pd.ExcelWriter(dB / "Block_B_tables.xlsx", mode="a", engine="openpyxl", if_sheet_exists="replace") as w:
+        note.to_excel(w, sheet_name="S3 поисковое, примечание", index=False)
+        R.to_excel(w, sheet_name="S3 устойчивость", index=False)
+        ps.to_excel(w, sheet_name="Пептидная оценка, возраст", index=False)
+
     pd.set_option("display.width", 250)
     print(T[["name", "direction_MIBC", "log2FC", "q", "det_MIBC", "det_NMIBC", "det_Control", "MIBC_outside_NMIBC_range",
              "p_without_1_extreme_MIBC", "p_without_3_extreme_MIBC", "rho_index_104", "annotation_check"]].round(3).to_string(index=False))
