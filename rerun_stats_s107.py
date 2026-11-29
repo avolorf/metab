@@ -176,7 +176,8 @@ def main():
                 for c in ["beta_model", "q_model", "p_matched", "p_lowindex", "p_ctrl_hi_vs_lo", "finding"]:
                     if f"{name}:{c}" in cur:
                         cur.loc[i, f"{name}:{c}"] = r.loc[rep, c]
-    ftab = ft.copy()
+    ftab = pd.read_csv(T / "features.csv", index_col=0)          # как в прежнем запуске (без приведения типов)
+    ftab["kept"] = ftab.kept.astype(bool)
     ftab["rho_contam_index"] = rho_ci.reindex(ftab.index)
     sheets = {}
     find = []
