@@ -1,0 +1,22 @@
+﻿sample_no,code,стадия (было),степень (было),стадия (стало),степень (стало),pT_text,note
+6,25Т,T1,G2_1973,T1,LG,pT1,
+8,95T,ambiguous,HG,T2plus,HG,pT4,
+10,3Т,T1,G2_1973,T1,LG,pT1,
+16,20Т,Ta,LG,T1,LG,pT1,
+18,27Т,PUNLMP_uncertain,PUNLMP_uncertain,T1,uncertain,pT1,неопределённый злокачественный потенциал
+20,110Т,unknown,HG,T2plus,HG,pT4,
+21,144Т,Ta,LG,PUNLMP,PUNLMP,pTa,код 8130/1 — PUNLMP
+24,31Т,PUNLMP_uncertain,PUNLMP_uncertain,PUNLMP,PUNLMP,pTa,опухоль с низким потенциалом малигнизации — PUNLMP
+26,63Т,ambiguous,HG,T2plus,HG,pT3,
+33,109Т,unknown,HG,T2plus,HG,pT3,
+35,26Т,Ta,LG,T1,LG,pT1,
+37,93T,unknown,HG,T2plus,HG,pT2,
+46,66Т,ambiguous,G2_1973,T2plus,HG,pT4,
+47,85T,unknown,LG,Ta,LG,pTa,
+51,77Т,T1,not_stated,T1,LG,pT1,
+62,90T,unknown,G2_1973,T1,G2_1973,pT1,только G2 по ВОЗ 1973
+63,14Т / 81T,T1,LG,pending_63,pending_63,pT1,"по протоколу опухоли при цистоскопии не было; pT1 LG и возраст 48 лет — вероятно, прежняя операция; на момент взятия мочи 61 год"
+71,43Т,T1,not_stated,T1,HG,pT1,
+78,121Т,unknown,HG,T2plus,HG,pT4,
+86,1T,T1,G2_1973,T1,LG,pT1,
+94,75T,unknown,HG,Ta,LG,pTa,

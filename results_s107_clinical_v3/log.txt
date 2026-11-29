@@ -1,0 +1,201 @@
+Матрица из сохранённых результатов основного анализа s107 (results_s107/tables, v2):
+                 expected  reproduced  match
+features            12930       12930   True
+after_detection      5887        5887   True
+after_rsd            4730        4730   True
+compounds            3603        3603   True
+study                 104         104   True
+q_model               918         918   True
+findings              582         582   True
+
+Сопоставление по sample_no: 104 проб основного анализа; шифр (code), группа и возраст совпадают у всех.
+Группы: stage_v3 / grade_v3; № 63 (pending_63) не входит ни в одно сравнение стадии и степени
+Варианты модели: S1 — 31/21; S1_men — 25/18; S2 — 22/37; S2_stage_adj — 13/37; S2_men — 18/31; S2_stage_adj_men — 10/31; S3 — 9/52; S3_men — 8/43; S3_PUNLMP — 9/54
+
+Описательная таблица:
+         подгруппа  n  мужчины  женщины  мужчины, % возраст, M ± SD возраст, Me [min–max] индекс, M ± SD     индекс, Me [IQR]
+          Контроль 40       16       24        40.0     57.3 ± 14.8            60 [18–79]   +0.68 ± 1.06 +0.68 [-0.29; +1.77]
+          РМП, все 64       54       10        84.4     65.8 ± 13.4            68 [26–87]   -0.43 ± 0.50 -0.55 [-0.73; -0.32]
+  НМИРМП (Ta + T1) 52       43        9        82.7     64.7 ± 13.9            68 [26–86]   -0.41 ± 0.51 -0.54 [-0.71; -0.32]
+    МИРМП (T2plus)  9        8        1        88.9     72.1 ± 11.1            75 [58–87]   -0.51 ± 0.53 -0.63 [-0.79; -0.44]
+         стадия Ta 21       18        3        85.7     61.6 ± 16.1            67 [26–86]   -0.42 ± 0.38 -0.46 [-0.67; -0.39]
+         стадия T1 31       25        6        80.6     66.7 ± 12.0            68 [39–85]   -0.40 ± 0.59 -0.62 [-0.75; -0.28]
+     стадия T2plus  9        8        1        88.9     72.1 ± 11.1            75 [58–87]   -0.51 ± 0.53 -0.63 [-0.79; -0.44]
+     стадия PUNLMP  2        2        0       100.0      69.5 ± 6.4            70 [65–74]   -0.24 ± 0.18 -0.24 [-0.30; -0.17]
+ стадия pending_63  1        1        0       100.0              61            61 [61–61]          -0.85 -0.85 [-0.85; -0.85]
+        степень LG 37       31        6        83.8     62.1 ± 13.5            66 [26–86]   -0.43 ± 0.51 -0.56 [-0.73; -0.39]
+        степень HG 22       18        4        81.8      73.8 ± 9.3            76 [58–87]   -0.41 ± 0.54 -0.52 [-0.76; -0.27]
+    степень PUNLMP  2        2        0       100.0      69.5 ± 6.4            70 [65–74]   -0.24 ± 0.18 -0.24 [-0.30; -0.17]
+ степень uncertain  1        1        0       100.0              41            41 [41–41]          -0.69 -0.69 [-0.69; -0.69]
+   степень G2_1973  1        1        0       100.0              49            49 [49–49]          -0.25 -0.25 [-0.25; -0.25]
+степень pending_63  1        1        0       100.0              61            61 [61–61]          -0.85 -0.85 [-0.85; -0.85]
+          сравнение                 переменная           критерий       p
+       S1: Ta vs T1                    возраст         Манн–Уитни   0.406
+       S1: Ta vs T1                        пол точный тест Фишера   0.724
+       S1: Ta vs T1 индекс экзогенного сигнала         Манн–Уитни   0.551
+       S2: LG vs HG                    возраст         Манн–Уитни 0.00096
+       S2: LG vs HG                        пол точный тест Фишера   1.000
+       S2: LG vs HG индекс экзогенного сигнала         Манн–Уитни   0.748
+S3: Ta+T1 vs T2plus                    возраст         Манн–Уитни   0.214
+S3: Ta+T1 vs T2plus                        пол точный тест Фишера   1.000
+S3: Ta+T1 vs T2plus индекс экзогенного сигнала         Манн–Уитни   0.376
+
+Блок А — глюкурониды стероидов:
+                                  compound         analysis  n_case  n_ref  log2FC  CI95_low  CI95_high     p  q_BH_3_glucuronides   AUC
+         11-Oxoetiocholanolone glucuronide               S1      31     21  -0.501    -1.107      0.105 0.103                0.308 0.378
+ Tetrahydrocortisone glucuronide, isomer I               S1      31     21  -0.050    -0.543      0.442 0.838                0.838 0.429
+Tetrahydrocortisone glucuronide, isomer II               S1      31     21   0.193    -0.113      0.499 0.211                0.317 0.535
+         11-Oxoetiocholanolone glucuronide           S1_men      25     18  -0.532    -1.219      0.155 0.125                0.376 0.369
+ Tetrahydrocortisone glucuronide, isomer I           S1_men      25     18  -0.044    -0.550      0.462 0.861                0.861 0.453
+Tetrahydrocortisone glucuronide, isomer II           S1_men      25     18   0.156    -0.186      0.498 0.362                0.543 0.513
+         11-Oxoetiocholanolone glucuronide               S2      22     37   0.426    -0.166      1.018 0.155                0.232 0.627
+ Tetrahydrocortisone glucuronide, isomer I               S2      22     37   0.034    -0.497      0.566 0.897                0.897 0.398
+Tetrahydrocortisone glucuronide, isomer II               S2      22     37   0.336    -0.002      0.674 0.052                0.155 0.600
+         11-Oxoetiocholanolone glucuronide     S2_stage_adj      13     37   0.705    -0.067      1.477 0.073                0.109 0.628
+ Tetrahydrocortisone glucuronide, isomer I     S2_stage_adj      13     37   0.158    -0.506      0.821 0.634                0.634 0.385
+Tetrahydrocortisone glucuronide, isomer II     S2_stage_adj      13     37   0.524     0.172      0.877 0.004                0.013 0.655
+         11-Oxoetiocholanolone glucuronide           S2_men      18     31   0.397    -0.311      1.106 0.265                0.397 0.620
+ Tetrahydrocortisone glucuronide, isomer I           S2_men      18     31   0.034    -0.515      0.583 0.901                0.901 0.349
+Tetrahydrocortisone glucuronide, isomer II           S2_men      18     31   0.463     0.129      0.797 0.008                0.023 0.581
+         11-Oxoetiocholanolone glucuronide S2_stage_adj_men      10     31   0.606    -0.363      1.575 0.213                0.319 0.629
+ Tetrahydrocortisone glucuronide, isomer I S2_stage_adj_men      10     31  -0.130    -0.876      0.615 0.725                0.725 0.287
+Tetrahydrocortisone glucuronide, isomer II S2_stage_adj_men      10     31   0.480     0.042      0.919 0.033                0.098 0.571
+         11-Oxoetiocholanolone glucuronide               S3       9     52  -0.018    -0.767      0.732 0.962                0.962 0.553
+ Tetrahydrocortisone glucuronide, isomer I               S3       9     52   0.056    -0.597      0.710 0.863                0.962 0.434
+Tetrahydrocortisone glucuronide, isomer II               S3       9     52  -0.083    -0.531      0.364 0.710                0.962 0.474
+         11-Oxoetiocholanolone glucuronide           S3_men       8     43  -0.094    -0.933      0.744 0.822                0.822 0.541
+ Tetrahydrocortisone glucuronide, isomer I           S3_men       8     43   0.408    -0.219      1.035 0.197                0.453 0.474
+Tetrahydrocortisone glucuronide, isomer II           S3_men       8     43   0.228    -0.212      0.668 0.302                0.453 0.555
+         11-Oxoetiocholanolone glucuronide        S3_PUNLMP       9     54  -0.030    -0.767      0.706 0.934                0.934 0.543
+ Tetrahydrocortisone glucuronide, isomer I        S3_PUNLMP       9     54   0.053    -0.587      0.692 0.870                0.934 0.434
+Tetrahydrocortisone glucuronide, isomer II        S3_PUNLMP       9     54  -0.088    -0.526      0.350 0.690                0.934 0.469
+
+Тренд Контроль → Ta → T1 (Йонкхир):
+                                  compound         subset        n     JT      z  p_asymptotic  p_permutation  concordance  concordance_CI95_low  concordance_CI95_high    direction
+         11-Oxoetiocholanolone glucuronide            все 40/21/31 1719.0 2.5649        0.0103         0.0097       0.6294                0.5427                 0.7129 возрастающий
+ Tetrahydrocortisone glucuronide, isomer I            все 40/21/31 1838.0 3.4283        0.0006         0.0008       0.6730                0.5771                 0.7565 возрастающий
+Tetrahydrocortisone glucuronide, isomer II            все 40/21/31 1825.0 3.3340        0.0009         0.0011       0.6683                0.5745                 0.7627 возрастающий
+         11-Oxoetiocholanolone glucuronide только мужчины 16/18/25  648.0 1.1073        0.2682         0.2724       0.5694                0.4596                 0.6723 возрастающий
+ Tetrahydrocortisone glucuronide, isomer I только мужчины 16/18/25  706.0 1.9203        0.0548         0.0597       0.6204                0.4982                 0.7381 возрастающий
+Tetrahydrocortisone glucuronide, isomer II только мужчины 16/18/25  717.0 2.0744        0.0380         0.0391       0.6301                0.5017                 0.7496 возрастающий
+         11-Oxoetiocholanolone glucuronide            все  40/52/9 2028.0 3.7719        0.0002         0.0001       0.6974                0.6193                 0.7699 возрастающий
+ Tetrahydrocortisone glucuronide, isomer I            все  40/52/9 2020.0 3.7193        0.0002         0.0002       0.6946                0.6042                 0.7786 возрастающий
+Tetrahydrocortisone glucuronide, isomer II            все  40/52/9 1933.0 3.1476        0.0016         0.0015       0.6647                0.5567                 0.7648 возрастающий
+         11-Oxoetiocholanolone glucuronide только мужчины  16/43/8  769.0 2.4170        0.0156         0.0162       0.6629                0.5698                 0.7457 возрастающий
+ Tetrahydrocortisone glucuronide, isomer I только мужчины  16/43/8  759.0 2.2891        0.0221         0.0223       0.6543                0.5414                 0.7526 возрастающий
+Tetrahydrocortisone glucuronide, isomer II только мужчины  16/43/8  772.0 2.4554        0.0141         0.0142       0.6655                0.5293                 0.7931 возрастающий
+         11-Oxoetiocholanolone glucuronide            все  40/54/9 2103.0 3.8386        0.0001         0.0001       0.6996                0.6267                 0.7725 возрастающий
+ Tetrahydrocortisone glucuronide, isomer I            все  40/54/9 2092.0 3.7682        0.0002         0.0003       0.6959                0.6071                 0.7791 возрастающий
+Tetrahydrocortisone glucuronide, isomer II            все  40/54/9 1999.0 3.1732        0.0015         0.0015       0.6650                0.5542                 0.7628 возрастающий
+
+Чувствительность к модели возраста (S1, S2, S3):
+                                  compound  analysis                                      model  n_case  n_ref  log2FC  CI95_low  CI95_high     p
+         11-Oxoetiocholanolone glucuronide        S1                            возраст линейно      31     21  -0.501    -1.107      0.105 0.103
+         11-Oxoetiocholanolone glucuronide        S1  возраст — сплайн (RCS, узлы 42/68/82 лет)      31     21  -0.484    -1.099      0.131 0.120
+         11-Oxoetiocholanolone glucuronide        S1                    без поправки на возраст      31     21  -0.483    -1.073      0.107 0.107
+         11-Oxoetiocholanolone glucuronide        S1 возраст — категории <60, 60–69, 70–79, ≥80      31     21  -0.463    -1.097      0.172 0.149
+ Tetrahydrocortisone glucuronide, isomer I        S1                            возраст линейно      31     21  -0.050    -0.543      0.442 0.838
+ Tetrahydrocortisone glucuronide, isomer I        S1  возраст — сплайн (RCS, узлы 42/68/82 лет)      31     21  -0.067    -0.567      0.433 0.789
+ Tetrahydrocortisone glucuronide, isomer I        S1                    без поправки на возраст      31     21  -0.239    -0.809      0.331 0.403
+ Tetrahydrocortisone glucuronide, isomer I        S1 возраст — категории <60, 60–69, 70–79, ≥80      31     21  -0.064    -0.578      0.450 0.803
+Tetrahydrocortisone glucuronide, isomer II        S1                            возраст линейно      31     21   0.193    -0.113      0.499 0.211
+Tetrahydrocortisone glucuronide, isomer II        S1  возраст — сплайн (RCS, узлы 42/68/82 лет)      31     21   0.212    -0.096      0.519 0.173
+Tetrahydrocortisone glucuronide, isomer II        S1                    без поправки на возраст      31     21   0.125    -0.193      0.443 0.434
+Tetrahydrocortisone glucuronide, isomer II        S1 возраст — категории <60, 60–69, 70–79, ≥80      31     21   0.266    -0.040      0.571 0.086
+         11-Oxoetiocholanolone glucuronide        S2                            возраст линейно      22     37   0.426    -0.166      1.018 0.155
+         11-Oxoetiocholanolone glucuronide        S2  возраст — сплайн (RCS, узлы 50/68/82 лет)      22     37   0.413    -0.195      1.021 0.179
+         11-Oxoetiocholanolone glucuronide        S2                    без поправки на возраст      22     37   0.340    -0.189      0.870 0.203
+         11-Oxoetiocholanolone glucuronide        S2 возраст — категории <60, 60–69, 70–79, ≥80      22     37   0.412    -0.196      1.021 0.180
+ Tetrahydrocortisone glucuronide, isomer I        S2                            возраст линейно      22     37   0.034    -0.497      0.566 0.897
+ Tetrahydrocortisone glucuronide, isomer I        S2  возраст — сплайн (RCS, узлы 50/68/82 лет)      22     37   0.038    -0.508      0.584 0.890
+ Tetrahydrocortisone glucuronide, isomer I        S2                    без поправки на возраст      22     37  -0.349    -0.869      0.170 0.183
+ Tetrahydrocortisone glucuronide, isomer I        S2 возраст — категории <60, 60–69, 70–79, ≥80      22     37  -0.037    -0.585      0.511 0.893
+Tetrahydrocortisone glucuronide, isomer II        S2                            возраст линейно      22     37   0.336    -0.002      0.674 0.052
+Tetrahydrocortisone glucuronide, isomer II        S2  возраст — сплайн (RCS, узлы 50/68/82 лет)      22     37   0.321    -0.025      0.668 0.068
+Tetrahydrocortisone glucuronide, isomer II        S2                    без поправки на возраст      22     37   0.183    -0.129      0.496 0.245
+Tetrahydrocortisone glucuronide, isomer II        S2 возраст — категории <60, 60–69, 70–79, ≥80      22     37   0.281    -0.063      0.625 0.107
+         11-Oxoetiocholanolone glucuronide        S3                            возраст линейно       9     52  -0.018    -0.767      0.732 0.962
+         11-Oxoetiocholanolone glucuronide        S3  возраст — сплайн (RCS, узлы 49/68/82 лет)       9     52  -0.029    -0.786      0.728 0.940
+         11-Oxoetiocholanolone glucuronide        S3                    без поправки на возраст       9     52  -0.031    -0.755      0.694 0.933
+         11-Oxoetiocholanolone glucuronide        S3 возраст — категории <60, 60–69, 70–79, ≥80       9     52  -0.021    -0.782      0.741 0.957
+ Tetrahydrocortisone glucuronide, isomer I        S3                            возраст линейно       9     52   0.056    -0.597      0.710 0.863
+ Tetrahydrocortisone glucuronide, isomer I        S3  возраст — сплайн (RCS, узлы 49/68/82 лет)       9     52   0.057    -0.604      0.718 0.863
+ Tetrahydrocortisone glucuronide, isomer I        S3                    без поправки на возраст       9     52  -0.227    -0.940      0.486 0.527
+ Tetrahydrocortisone glucuronide, isomer I        S3 возраст — категории <60, 60–69, 70–79, ≥80       9     52   0.011    -0.655      0.677 0.974
+Tetrahydrocortisone glucuronide, isomer II        S3                            возраст линейно       9     52  -0.083    -0.531      0.364 0.710
+Tetrahydrocortisone glucuronide, isomer II        S3  возраст — сплайн (RCS, узлы 49/68/82 лет)       9     52  -0.096    -0.545      0.354 0.671
+Tetrahydrocortisone glucuronide, isomer II        S3                    без поправки на возраст       9     52  -0.162    -0.603      0.280 0.467
+Tetrahydrocortisone glucuronide, isomer II        S3 возраст — категории <60, 60–69, 70–79, ≥80       9     52  -0.102    -0.544      0.341 0.647
+         11-Oxoetiocholanolone glucuronide S3_PUNLMP                            возраст линейно       9     54  -0.030    -0.767      0.706 0.934
+         11-Oxoetiocholanolone glucuronide S3_PUNLMP  возраст — сплайн (RCS, узлы 49/68/82 лет)       9     54  -0.041    -0.785      0.704 0.913
+         11-Oxoetiocholanolone glucuronide S3_PUNLMP                    без поправки на возраст       9     54  -0.043    -0.756      0.670 0.904
+         11-Oxoetiocholanolone glucuronide S3_PUNLMP возраст — категории <60, 60–69, 70–79, ≥80       9     54  -0.033    -0.782      0.716 0.930
+ Tetrahydrocortisone glucuronide, isomer I S3_PUNLMP                            возраст линейно       9     54   0.053    -0.587      0.692 0.870
+ Tetrahydrocortisone glucuronide, isomer I S3_PUNLMP  возраст — сплайн (RCS, узлы 49/68/82 лет)       9     54   0.054    -0.593      0.701 0.868
+ Tetrahydrocortisone glucuronide, isomer I S3_PUNLMP                    без поправки на возраст       9     54  -0.225    -0.924      0.474 0.523
+ Tetrahydrocortisone glucuronide, isomer I S3_PUNLMP возраст — категории <60, 60–69, 70–79, ≥80       9     54   0.005    -0.647      0.657 0.988
+Tetrahydrocortisone glucuronide, isomer II S3_PUNLMP                            возраст линейно       9     54  -0.088    -0.526      0.350 0.690
+Tetrahydrocortisone glucuronide, isomer II S3_PUNLMP  возраст — сплайн (RCS, узлы 49/68/82 лет)       9     54  -0.102    -0.542      0.339 0.646
+Tetrahydrocortisone glucuronide, isomer II S3_PUNLMP                    без поправки на возраст       9     54  -0.163    -0.596      0.270 0.454
+Tetrahydrocortisone glucuronide, isomer II S3_PUNLMP возраст — категории <60, 60–69, 70–79, ≥80       9     54  -0.106    -0.539      0.328 0.627
+
+S2 с поправкой на стадию — чувствительность к модели возраста и вариант по мужчинам:
+                                  compound                                      model  n_case  n_ref  log2FC  CI95_low  CI95_high     p  AUC_adjusted  AUC_adj_CI95_low  AUC_adj_CI95_high
+         11-Oxoetiocholanolone glucuronide  возраст — сплайн (RCS, узлы 49/68/82 лет)      13     37   0.705    -0.067      1.477 0.073         0.640             0.445              0.821
+         11-Oxoetiocholanolone glucuronide                            возраст линейно      13     37   0.696    -0.033      1.426 0.061         0.663             0.474              0.838
+         11-Oxoetiocholanolone glucuronide                    без поправки на возраст      13     37   0.676     0.010      1.341 0.047         0.680             0.497              0.850
+         11-Oxoetiocholanolone glucuronide возраст — категории <60, 60–69, 70–79, ≥80      13     37   0.743    -0.034      1.520 0.060         0.651             0.459              0.830
+         11-Oxoetiocholanolone glucuronide           только мужчины, возраст — сплайн      10     31   0.606    -0.363      1.575 0.213         0.587             0.348              0.813
+         11-Oxoetiocholanolone glucuronide            только мужчины, возраст линейно      10     31   0.673    -0.218      1.564 0.134         0.645             0.419              0.848
+ Tetrahydrocortisone glucuronide, isomer I  возраст — сплайн (RCS, узлы 49/68/82 лет)      13     37   0.158    -0.506      0.821 0.634         0.547             0.356              0.724
+ Tetrahydrocortisone glucuronide, isomer I                            возраст линейно      13     37   0.098    -0.532      0.727 0.756         0.528             0.343              0.715
+ Tetrahydrocortisone glucuronide, isomer I                    без поправки на возраст      13     37  -0.348    -1.006      0.310 0.292         0.395             0.214              0.593
+ Tetrahydrocortisone glucuronide, isomer I возраст — категории <60, 60–69, 70–79, ≥80      13     37   0.056    -0.614      0.727 0.867         0.511             0.320              0.701
+ Tetrahydrocortisone glucuronide, isomer I           только мужчины, возраст — сплайн      10     31  -0.130    -0.876      0.615 0.725         0.474             0.255              0.690
+ Tetrahydrocortisone glucuronide, isomer I            только мужчины, возраст линейно      10     31  -0.175    -0.860      0.510 0.608         0.458             0.239              0.687
+Tetrahydrocortisone glucuronide, isomer II  возраст — сплайн (RCS, узлы 49/68/82 лет)      13     37   0.524     0.172      0.877 0.004         0.699             0.503              0.863
+Tetrahydrocortisone glucuronide, isomer II                            возраст линейно      13     37   0.538     0.204      0.871 0.002         0.736             0.547              0.892
+Tetrahydrocortisone glucuronide, isomer II                    без поправки на возраст      13     37   0.323    -0.018      0.664 0.063         0.642             0.455              0.815
+Tetrahydrocortisone glucuronide, isomer II возраст — категории <60, 60–69, 70–79, ≥80      13     37   0.458     0.103      0.813 0.013         0.676             0.491              0.834
+Tetrahydrocortisone glucuronide, isomer II           только мужчины, возраст — сплайн      10     31   0.480     0.042      0.919 0.033         0.626             0.413              0.832
+Tetrahydrocortisone glucuronide, isomer II            только мужчины, возраст линейно      10     31   0.505     0.102      0.908 0.015         0.687             0.448              0.890
+
+Блок Б: исключено соединений 144 (признаков 331); осталось 3459 из 3603
+
+Ненаправленное сравнение (BH по всем соединениям блока Б):
+        analysis                            covariates  n_case  n_ref  compounds  q<0.05  p<0.05    min_q
+              S1                  sex+age+contam_index      31     21       3459       0     297 0.185714
+          S1_men                      age+contam_index      25     18       3459       1     342 0.049669
+              S2                  sex+age+contam_index      22     37       3459       0     353 0.201605
+    S2_stage_adj sex+contam_index+stage_T1+age+age_rcs      13     37       3459       0     210 0.413126
+          S2_men                      age+contam_index      18     31       3459       0     186 0.584032
+S2_stage_adj_men     contam_index+stage_T1+age+age_rcs      10     31       3459       0     139 0.353560
+              S3                  sex+age+contam_index       9     52       3459      28     647 0.000474
+          S3_men                      age+contam_index       8     43       3459       2     333 0.020586
+       S3_PUNLMP                  sex+age+contam_index       9     54       3459      32     646 0.000663
+S1: q < 0.05 — 0; в таблицу: первые 50 по p
+S2: q < 0.05 — 0; в таблицу: первые 50 по p
+S3: q < 0.05 — 28; в таблицу: соединения с q < 0.05
+
+Классификация S1: 31 T1 / 21 Ta; пул 3224 соединений (без стероидов, экспозиций 220 и |ρ с индексом| ≥ 0.5)
+  панель: top-k по Манн–Уитни внутри обучающего блока + логистическая регрессия; k ∈ [3, 5, 10, 20] — внутренняя CV: AUC 0.543 (2,5–97,5 %: 0.434–0.626), перестановочный p = 0.283
+  PLS-DA (все соединения пула); число компонент ∈ [1, 2, 3] — внутренняя CV: AUC 0.730 (2,5–97,5 %: 0.633–0.824), перестановочный p = 0.009
+  базовая модель: пол + возраст (логистическая регрессия): AUC 0.477 (2,5–97,5 %: 0.408–0.533), перестановочный p = 0.501
+
+«Пептидная» оценка (54 пептидов):
+        analysis  n_case  n_ref  difference_z  CI95_low  CI95_high     p   AUC  AUC_CI95_low  AUC_CI95_high
+              S1      31     21         0.163    -0.157      0.484 0.310 0.656         0.487          0.822
+          S1_men      25     18         0.106    -0.257      0.470 0.557 0.629         0.431          0.809
+              S2      22     37         0.439     0.078      0.800 0.018 0.731         0.591          0.856
+    S2_stage_adj      13     37         0.167    -0.261      0.594 0.436 0.676         0.499          0.836
+          S2_men      18     31         0.319    -0.094      0.732 0.127 0.699         0.530          0.846
+S2_stage_adj_men      10     31         0.162    -0.379      0.703 0.547 0.639         0.426          0.826
+              S3       9     52         0.656     0.225      1.087 0.003 0.782         0.598          0.932
+          S3_men       8     43         0.491     0.025      0.957 0.039 0.753         0.558          0.910
+       S3_PUNLMP       9     54         0.671     0.247      1.095 0.002 0.788         0.617          0.932
+        subset        n     JT      z  p_asymptotic  p_permutation  concordance  concordance_CI95_low  concordance_CI95_high
+           все 40/21/31 2459.0 7.9341           0.0         0.0001       0.9004                0.8608                 0.9378
+только мужчины 16/18/25  967.0 5.5786           0.0         0.0001       0.8497                0.7742                 0.9218
+           все  40/52/9 2758.0 8.5689           0.0         0.0001       0.9484                0.9168                 0.9763
+только мужчины  16/43/8 1071.0 6.2791           0.0         0.0001       0.9233                0.8646                 0.9698
+           все  40/54/9 2855.0 8.6496           0.0         0.0001       0.9498                0.9188                 0.9770

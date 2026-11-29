@@ -1,0 +1,122 @@
+{
+  "seed": 20261013,
+  "fdr": 0.05,
+  "covariates": [
+    "sex",
+    "age",
+    "contam_index"
+  ],
+  "covariates_men": [
+    "age",
+    "contam_index"
+  ],
+  "auc_bootstrap": 2000,
+  "jt_permutations": 10000,
+  "cv_folds": 5,
+  "cv_repeats": 20,
+  "inner_folds": 5,
+  "panel_k_grid": [
+    3,
+    5,
+    10,
+    20
+  ],
+  "plsda_comp_grid": [
+    1,
+    2,
+    3
+  ],
+  "n_perm": 1000,
+  "pool_max_abs_rho_index": 0.5,
+  "top_n_if_no_q": 50,
+  "peptide_z_reference": "все 104 пробы основного анализа (среднее и SD каждого соединения)",
+  "s3_permutations": 10000,
+  "S2_stage_adj_age_spline_knots": [
+    49.1,
+    68.0,
+    82.0
+  ],
+  "run_at": "2026-11-29T00:11:50",
+  "pipeline_commit": "97dffcb (results_s107/tables)",
+  "matrix_check": {
+    "expected": {
+      "features": 12930,
+      "after_detection": 5887,
+      "after_rsd": 4730,
+      "compounds": 3603,
+      "study": 104,
+      "q_model": 918,
+      "findings": 582
+    },
+    "reproduced": {
+      "features": 12930,
+      "after_detection": 5887,
+      "after_rsd": 4730,
+      "compounds": 3603,
+      "study": 104,
+      "q_model": 918,
+      "findings": 582
+    },
+    "match": {
+      "features": true,
+      "after_detection": true,
+      "after_rsd": true,
+      "compounds": true,
+      "study": true,
+      "q_model": true,
+      "findings": true
+    }
+  },
+  "clinical_file": "clin_v3.csv",
+  "variants": {
+    "S1": {
+      "description": "T1 vs Ta: подгруппа + пол + возраст + индекс",
+      "n_case": 31,
+      "n_ref": 21
+    },
+    "S1_men": {
+      "description": "T1 vs Ta, только мужчины: подгруппа + возраст + индекс",
+      "n_case": 25,
+      "n_ref": 18
+    },
+    "S2": {
+      "description": "HG vs LG: подгруппа + пол + возраст + индекс",
+      "n_case": 22,
+      "n_ref": 37
+    },
+    "S2_stage_adj": {
+      "description": "HG vs LG, пробы Ta/T1: подгруппа + стадия (T1 vs Ta) + пол + возраст (сплайн, узлы 49/68/82 лет) + индекс",
+      "n_case": 13,
+      "n_ref": 37
+    },
+    "S2_men": {
+      "description": "HG vs LG, только мужчины: подгруппа + возраст + индекс",
+      "n_case": 18,
+      "n_ref": 31
+    },
+    "S2_stage_adj_men": {
+      "description": "HG vs LG, пробы Ta/T1, только мужчины: подгруппа + стадия + возраст (сплайн, узлы 49/68/82 лет) + индекс",
+      "n_case": 10,
+      "n_ref": 31
+    },
+    "S3": {
+      "description": "МИРМП (T2plus) vs НМИРМП (Ta + T1): подгруппа + пол + возраст + индекс",
+      "n_case": 9,
+      "n_ref": 52
+    },
+    "S3_men": {
+      "description": "МИРМП vs НМИРМП, только мужчины: подгруппа + возраст + индекс",
+      "n_case": 8,
+      "n_ref": 43
+    },
+    "S3_PUNLMP": {
+      "description": "МИРМП vs НМИРМП + PUNLMP (чувствительность): подгруппа + пол + возраст + индекс",
+      "n_case": 9,
+      "n_ref": 54
+    }
+  },
+  "peptide_list": "peptide_score_list.csv",
+  "sex_source": "метаданные основного анализа s107 (v2)",
+  "groups": "v3",
+  "excluded_from_stage_grade": "№ 63 (pending_63)"
+}
