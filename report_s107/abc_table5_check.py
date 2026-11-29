@@ -75,7 +75,7 @@ print(f"Проверка цепочки на {len(chk)} признаках: ма
 # ------------------------------------------------------------------ сопоставление
 src = pd.read_excel(SRC, sheet_name=None)
 t1 = src["T1_ABC_markers_in_s107"].copy()
-# опечатка в табл. 5: признак N-ацетилтриптофана в исходной таблице res_annotated_2 — m/z 245.0923 при 6.34 мин
+# m/z N-ацетилтриптофана отличается от табл. 5 статьи ABC (249.0923); по исходной таблице res_annotated_2 — m/z 245.0923 при 6.34 мин
 LOOKUP = {8: (245.0923, 6.34)}
 
 rows, EXTRA_L = [], {}
@@ -188,7 +188,7 @@ def msi_level(no, x):
 
 
 # исправленные/дополненные столбцы M–T исходного файла
-# N-ацетилтриптофан: m/z исправлен на 245.0923 (опечатка в табл. 5), ppm пересчитан от опубликованной формулы
+# N-ацетилтриптофан: m/z 245.0923 по исходной таблице (в табл. 5 — 249.0923), ppm пересчитан от опубликованной формулы
 from pipeline.features import formula_mass, ADDUCTS
 t1["m/z"] = t1["m/z"].astype(float)
 t1.loc[t1.index[7], "m/z"] = 245.0923
@@ -218,7 +218,7 @@ for i, (_, r) in enumerate(t1.iterrows()):
                          ("заполнено" if pd.isna(r["log2FC (adjusted)"]) else "исправлено: " + ", ".join(diffs))))
     note = "; ".join(v for v in [reason(no, x), EXTRA_NOTE.get(no, "")] if v)
     if no == 8:
-        r = r.copy(); r["Note"] = ("m/z corrected: 249.0923 in Table 5 is a typo for 245.0923 (source table res_annotated_2); "
+        r = r.copy(); r["Note"] = ("m/z differs from Table 5 of the ABC article (249.0923); according to the source table res_annotated_2 it is 245.0923; "
                                 "ppm recalculated for 245.0923")
     old_note = r["Note"] if pd.notna(r["Note"]) else ""
     t1.loc[t1.index[i], "Note"] = "; ".join(s for s in [old_note, note] if s)
