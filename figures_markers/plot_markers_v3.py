@@ -36,9 +36,9 @@ LAB = {"BC": "РМП", "Control": "Контроль"}
 NAMES = {**{i + 1: n for i, n in enumerate(RU)}, **FIX,
          26: "Глюкуронид дигидроксиоктадеценовой кислоты (в отчёте — № 26 и № 28, один признак)"}
 SAMPLE_NOTE = ("104 пробы: РМП n = 64 (№ 63 — пробирка 81T, 48 лет), контроль n = 40; № 32, 54, 105 исключены")
-plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 7.5, "axes.linewidth": 0.6, "pdf.fonttype": 42,
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 7.5, "axes.linewidth": 0.6, "pdf.fonttype": 42,
                      "axes.spines.top": False, "axes.spines.right": False,
-                     "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic"})
+                     "mathtext.fontset": "custom", "mathtext.rm": "sans", "mathtext.it": "sans:italic"})
 
 
 def comma(x, d=2):

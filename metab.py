@@ -168,6 +168,13 @@ def run(ds, quick=False):
         + (" и report_s107/" if ds == "s107" else " и submission_analytica/"))
 
 
+def full107(extra=()):
+    """Все шаги этапа 1 по порядку (run_s107_full.py): обработка, отчёт, рисунки, клинические подгруппы."""
+    r = subprocess.run([sys.executable, "run_s107_full.py", *extra], cwd=ROOT)
+    if r.returncode:
+        sys.exit(r.returncode)
+
+
 def chapter():
     for f in ["results/tables/stats_BC_vs_Control.csv", "results_s107/tables/stats_BC_vs_Control.csv",
               "report_s107/Tables_s107.xlsx"]:
@@ -320,7 +327,9 @@ def menu():
              ("Полный цикл: s266 -> s107 -> глава", lambda: confirm("results/, results_s107/, report_s107/") and full()),
              ("Конвертировать экспорт MS-DIAL в таблицу", ask_convert),
              ("Новая выборка: подготовить из экспорта MS-DIAL", ask_new),
-             ("Обработать новую выборку", ask_run_custom)]
+             ("Обработать новую выборку", ask_run_custom),
+             ("Этап 1 (s107) полностью — все шаги по порядку, как в отчёте (4–5 ч)",
+              lambda: confirm("results_s107/, report_s107/, results_s107_clinical_v3/") and full107())]
     while True:
         say("\n" + "=" * 60 + "\n  Обработка ВЭЖХ-МСВР данных — меню\n" + "=" * 60)
         for i, (t, _) in enumerate(items, 1):
@@ -381,6 +390,8 @@ def main():
     os.chdir(ROOT)
     if len(sys.argv) == 1:
         return menu()
+    if sys.argv[1] == "full107":                 # параметры передаются run_s107_full.py как есть
+        return full107(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check", help="проверить установку и исходные файлы")
@@ -397,6 +408,8 @@ def main():
     n.add_argument("--qc-every", type=int, help="QC после каждых N проб (если в проекте нет порядка инъекций)")
     n.add_argument("--batches", help="серии по номерам проб, например 1-36,37-72 (если в проекте нет Batch ID)")
     sub.add_parser("all", help="s266 -> s107 -> глава")
+    f7 = sub.add_parser("full107", help="этап 1 полностью: все шаги по порядку (run_s107_full.py)")
+    f7.add_argument("rest", nargs=argparse.REMAINDER, help="параметры run_s107_full.py, например --from 7")
     c = sub.add_parser("convert", help="экспорт MS-DIAL -> таблица для фреймворка")
     c.add_argument("export")
     c.add_argument("--out", required=True)
@@ -410,6 +423,8 @@ def main():
         chapter()
     elif a.cmd == "all":
         full()
+    elif a.cmd == "full107":
+        full107(a.rest)
     elif a.cmd == "new":
         new(a.name, a.export, a.table, a.control, a.sample_pattern, a.qc_every, a.batches)
     elif a.cmd == "convert":

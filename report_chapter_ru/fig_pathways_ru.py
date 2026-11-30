@@ -62,7 +62,7 @@ def main():
     miss = [p for p in pw.pathway if p not in RU]
     if miss:
         raise SystemExit(f"нет перевода: {miss}")
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8})
+    plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 8})
     fig, ax = plt.subplots(figsize=(16.5 / 2.54, (0.42 * len(pw) + 1.2) / 1.0 * 0.95))
     col = ["#d7301f" if q < 0.05 else ("#fdae6b" if p < 0.05 else "#bdbdbd") for p, q in zip(pw["p-value"], pw.q_BH)]
     y = np.arange(len(pw))
