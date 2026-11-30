@@ -24,13 +24,15 @@ ORDER = [
                                                 "s107_clinical/main_comparison_v3.py", "s107_clinical/s3_compound_check.py",
                                                 "s107_clinical/article_figures_v3.py", "s107_clinical/compare_v3.py"]),
     ("Шаг 16. Глава", ["report_chapter_ru/build_chapter.py"]),
+    ("Любая выборка: те же пункты (run_dataset_full.py)", ["run_dataset_full.py", "report_dataset.py", "subgroups.py",
+                                                          "pipeline/subgroup_stats.py", "pipeline/figs_ru.py"]),
     ("Вспомогательные", ["tools/msdial_to_table.py", "rerun_stats_s107.py", "report_s107/abc_table5_update_stats.py"]),
 ]
 
 
 def main():
     out = ROOT / "docs" / "Код_этапа1_по_порядку.md"
-    lines = ["# Код этапа 1 (выборка s107) по порядку выполнения", "",
+    lines = ["# Код обработки по порядку выполнения: этап 1 (s107) и любая выборка", "",
              "Порядок и назначение шагов — docs/Полная_инструкция_s107.md, раздел 6. Запуск всех шагов: python run_s107_full.py.", ""]
     n = 0
     for title, files in ORDER:

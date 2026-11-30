@@ -7,6 +7,8 @@
 
 **Этап 1 (s107) полностью, одной командой:** `python run_s107_full.py` (или пункт 10 меню, `Запуск_Windows.bat full107`) — 16 шагов по порядку: обработка, отчёт, проверка маркеров, рисунки, клинические подгруппы v3 (`s107_clinical/`), глава. Инструкция для самостоятельного запуска — `docs/Полная_инструкция_s107.md`; весь код по порядку выполнения — `docs/Код_этапа1_по_порядку.md` (собирается `python tools/make_code_listing.py`).
 
+**Любая другая выборка по тем же пунктам:** `python run_dataset_full.py ИМЯ --export ЭКСПОРТ.txt` (затем заполнить `metadata/metadata_ИМЯ.csv` и `python run_dataset_full.py ИМЯ`), или пункт 11 меню, `Запуск_Windows.bat fullset ИМЯ`: подготовка, основная обработка, анализы чувствительности, отчёт с рисунками (`report_dataset.py`), проверка списка маркеров, сравнение подгрупп (`subgroups.py`, пример настроек — `examples/ПРИМЕР_subgroups.json`). Инструкция — `docs/Инструкция_любая_выборка.md`.
+
 ```bash
 pip install -r requirements.txt
 python make_metadata.py      # один раз: metadata/metadata.csv из листа последовательности (уже создан)

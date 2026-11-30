@@ -1,0 +1,4 @@
+source,marker,comparison,direction,mz,rt_min,ion,formula,hmdb,comment
+мой_отчёт,Nepetazide,Tumor_vs_Control,down,347.1704,9.7,[M+H]+,C16H26O8,,"пример: маркер из прежней работы (направление up/down, m/z, RT, ион, формула — если известна)"
+мой_отчёт,5-Methylmyosmine,Tumor_vs_Control,down,161.1174,9.3,[M+H]+,C10H12N2,,
+мой_отчёт,Acetylcysteine,Tumor_vs_Control,down,164.0376,8.8,[M+H]+,C5H9NO3S,,

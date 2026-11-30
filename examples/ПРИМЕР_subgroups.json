@@ -1,0 +1,115 @@
+{
+ "_comment": "Пример настроек сравнения подгрупп (subgroups.py) — повторяет клинический анализ этапа 1 (s107, группы v3). Скопируйте файл как datasets/ИМЯ_subgroups.json и замените столбцы, значения и пути на свои. Ключи, начинающиеся с «_», — пояснения, программа их не читает.",
+ "clinical_file": "data/s107/s107_clinical_groups_v3.csv",
+ "_clinical_file": "таблица CSV или XLSX: одна строка — одна проба; столбец с номером пробы (как в metadata, столбец sample) и столбцы подгрупп",
+ "sample_column": "sample_no",
+ "within_group": "BC",
+ "_within_group": "группа основного анализа (metadata, столбец group), внутри которой сравниваются подгруппы",
+ "covariates": [
+  "sex",
+  "age",
+  "contam_index"
+ ],
+ "_covariates": "без индекса экзогенных соединений: [\"sex\", \"age\"]",
+ "comparisons": [
+  {
+   "name": "S1",
+   "label": "T1 — Ta",
+   "column": "stage_v3",
+   "case": [
+    "T1"
+   ],
+   "ref": [
+    "Ta"
+   ]
+  },
+  {
+   "name": "S2",
+   "label": "HG — LG",
+   "column": "grade_v3",
+   "case": [
+    "HG"
+   ],
+   "ref": [
+    "LG"
+   ]
+  },
+  {
+   "name": "S3",
+   "label": "МИРМП — НМИРМП",
+   "column": "stage_v3",
+   "case": [
+    "T2plus"
+   ],
+   "ref": [
+    "Ta",
+    "T1"
+   ],
+   "exploratory": true
+  }
+ ],
+ "_comparisons": "case/ref — значения столбца column (можно объединять несколько); exploratory — поисковое сравнение (малая группа)",
+ "men_only_variants": true,
+ "trends": [
+  {
+   "name": "Контроль → Ta → T1",
+   "column": "stage_v3",
+   "levels": [
+    [
+     "Control"
+    ],
+    [
+     "Ta"
+    ],
+    [
+     "T1"
+    ]
+   ]
+  },
+  {
+   "name": "Контроль → НМИРМП → МИРМП",
+   "column": "stage_v3",
+   "levels": [
+    [
+     "Control"
+    ],
+    [
+     "Ta",
+     "T1"
+    ],
+    [
+     "T2plus"
+    ]
+   ]
+  }
+ ],
+ "_trends": "упорядоченные уровни для критерия Йонкхира–Терпстры; Control — вся контрольная группа основного анализа",
+ "focus_compounds": [
+  {
+   "name": "11-Oxoetiocholanolone glucuronide",
+   "mz": 498.2697,
+   "rt": 10.73
+  },
+  {
+   "name": "Tetrahydrocortisone glucuronide, isomer I",
+   "mz": 541.2642,
+   "rt": 10.76
+  },
+  {
+   "name": "Tetrahydrocortisone glucuronide, isomer II",
+   "mz": 558.2914,
+   "rt": 10.43
+  }
+ ],
+ "_focus_compounds": "избранные соединения (m/z и RT признака): модели, тренды, чувствительность к модели возраста; можно []",
+ "score_compounds": "s107_clinical/peptide_score_list.csv",
+ "_score_compounds": "файл со столбцом compound (идентификаторы соединений из results_ИМЯ/tables/features.csv); оценка = среднее z; ключ можно удалить",
+ "exclude_annotation_regex": "andro?st|pregn|estr[aoi]|oestr|cortis|cortic|cortol|corton|testost|dehydroepiandro|\\bDHEA|etiocholan|aldoster|progest|steroid|sterone|\\bchol(?:an|en|est)|cholic|sterol|-17-one|17-ol|-11,17-dione|stanozol|nandrol|boldenon|methandi|trenbol|oxandrol|metenol|mesterol|dexameth|prednis|betameth|budeson|flutica|mometas|triamcinol|spironol|eplerenon|drospiren|norethi|norgest|ethinyl|mifepris|finasterid|dutasterid|abirater|digox|digitox|ouabain|bufalin|bufadienol|cardenol|withanol|diosgen|sapogen|calcitri|calcifer|lanost|ergost|sitost|stigmast|campest|brassino|ecdys|spirost|furost|cucurbitacin|gestrinon|danazol|tibolon|ulipris",
+ "_exclude_annotation_regex": "соединения с такими аннотациями исключаются из ненаправленного сравнения (здесь — стероиды, как в блоке Б); можно \"\"",
+ "classification": [
+  "S1"
+ ],
+ "n_perm_classification": 1000,
+ "model_permutations": 10000,
+ "permutation_if_case_below": 15
+}

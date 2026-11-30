@@ -175,6 +175,26 @@ def full107(extra=()):
         sys.exit(r.returncode)
 
 
+def fullset(args):
+    """Любая выборка по тем же пунктам, что этап 1 (run_dataset_full.py)."""
+    r = subprocess.run([sys.executable, "run_dataset_full.py", *args], cwd=ROOT)
+    if r.returncode:
+        sys.exit(r.returncode)
+
+
+def ask_fullset():
+    name = input("Имя выборки латиницей (например s300): ").strip()
+    if not (ROOT / "datasets" / f"{name}.json").exists():
+        exp = input("Выборки ещё нет. Путь к экспорту MS-DIAL (.txt) или к готовой таблице (.csv): ").strip().strip('"')
+        args = [name, "--table" if exp.lower().endswith(".csv") else "--export", exp]
+        q = input("QC после каждых N проб (Enter — взять из проекта MS-DIAL или 6): ").strip()
+        b = input("Серии по номерам проб, например 1-40,41-80 (Enter — из проекта MS-DIAL или одна серия): ").strip()
+        args += (["--qc-every", q] if q else []) + (["--batches", b] if b else [])
+    else:
+        args = [name]
+    fullset(args)
+
+
 def chapter():
     for f in ["results/tables/stats_BC_vs_Control.csv", "results_s107/tables/stats_BC_vs_Control.csv",
               "report_s107/Tables_s107.xlsx"]:
@@ -329,7 +349,8 @@ def menu():
              ("Новая выборка: подготовить из экспорта MS-DIAL", ask_new),
              ("Обработать новую выборку", ask_run_custom),
              ("Этап 1 (s107) полностью — все шаги по порядку, как в отчёте (4–5 ч)",
-              lambda: confirm("results_s107/, report_s107/, results_s107_clinical_v3/") and full107())]
+              lambda: confirm("results_s107/, report_s107/, results_s107_clinical_v3/") and full107()),
+             ("Любая выборка полностью — те же пункты, что этап 1 (подготовка, обработка, отчёт, подгруппы)", ask_fullset)]
     while True:
         say("\n" + "=" * 60 + "\n  Обработка ВЭЖХ-МСВР данных — меню\n" + "=" * 60)
         for i, (t, _) in enumerate(items, 1):
@@ -392,6 +413,8 @@ def main():
         return menu()
     if sys.argv[1] == "full107":                 # параметры передаются run_s107_full.py как есть
         return full107(sys.argv[2:])
+    if sys.argv[1] == "fullset":                 # параметры передаются run_dataset_full.py как есть
+        return fullset(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check", help="проверить установку и исходные файлы")
