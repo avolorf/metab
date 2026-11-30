@@ -36,6 +36,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--clinical", required=True)
     a = ap.parse_args()
+    if not (OLD / "steroids").exists():
+        print(f"Нет прежнего расчёта {OLD} (прежние группы) — таблицы «было / стало» не строятся")
+        return
     clin = pd.read_csv(a.clinical)
     ch = clin[clin.changed.astype(str).str.lower().isin(["true", "1"])][
         ["sample_no", "code", "stage_group", "grade_group", "stage_v3", "grade_v3", "pT_text", "note"]]

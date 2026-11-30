@@ -26,9 +26,9 @@ import pandas as pd  # noqa: E402
 
 import run_clinical_v3 as rc  # noqa: E402
 
-plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 7.5, "axes.linewidth": 0.6, "pdf.fonttype": 42,
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 7.5, "axes.linewidth": 0.6, "pdf.fonttype": 42,
                      "axes.spines.top": False, "axes.spines.right": False,
-                     "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic"})
+                     "mathtext.fontset": "custom", "mathtext.rm": "sans", "mathtext.it": "sans:italic"})
 C = {"Контроль": "#7f7f7f", "Ta": "#9ecae1", "T1": "#3182bd", "МИРМП": "#08306b", "LG": "#fdae6b", "HG": "#d94801"}
 
 
@@ -145,9 +145,9 @@ def main():
     cur = {}
     for m, lab, col, key in [("panel", "панель (top-k)", "#08519c", "панель"), ("plsda", "PLS-DA", "#d94801", "PLS-DA"),
                              ("covariate", "пол + возраст", "#636363", "базовая")]:
-        f = next((out / "cache_classification").glob(f"classification_{m}_nperm1000_*.pkl"))
-        aucs, tprs, *_ = pickle.load(open(f, "rb"))
         row = cls[cls.model.str.startswith(key)].iloc[0]
+        f = max((out / "cache_classification").glob(f"classification_{m}_nperm{int(row.n_perm)}_*.pkl"), key=lambda x: x.stat().st_mtime)
+        aucs, tprs, *_ = pickle.load(open(f, "rb"))
         tpr = tprs.mean(0)
         cur[lab] = tpr
         ax.plot(fpr, tpr, color=col, lw=1.2,
@@ -155,7 +155,7 @@ def main():
     ax.plot([0, 1], [0, 1], ls=":", c="k", lw=0.7)
     ax.set_xlabel("1 − специфичность")
     ax.set_ylabel("Чувствительность")
-    ax.set_title("T1 — Ta (31 против 21): вложенная кросс-валидация 5 × 20", loc="left", fontsize=7)
+    ax.set_title(f"T1 — Ta ({int(row.n_T1)} против {int(row.n_Ta)}): вложенная кросс-валидация 5 × 20, {int(row.n_perm)} перестановок", loc="left", fontsize=7)
     ax.legend(fontsize=6, frameon=False, loc="lower right")
     comma_axis(ax)
     save(fig, dF / "Рис_3_классификация_S1_ROC")

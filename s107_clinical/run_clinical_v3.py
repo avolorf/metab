@@ -838,9 +838,22 @@ def main():
     rec["group_match"] = rec.group == rec.group_clinical
     rec["age_match"] = rec.age == rec.age_clinical
     rec["sex_match"] = rec.sex == rec.sex_clinical
-    if not (rec.code_match.all() and rec.group_match.all() and rec.age_match.all()):
-        raise SystemExit("Клинический файл не совпадает с метаданными s107 по шифру, группе или возрасту")
-    log(f"\nСопоставление по sample_no: {len(rec)} проб основного анализа; шифр (code), группа и возраст совпадают у всех.")
+    bad = rec[~(rec.code_match & rec.group_match & rec.age_match)]
+    # расхождение шифра или возраста допускается только у проб, не входящих в сравнения стадии и степени
+    # (pending_63: № 63 — пробирка 81T, 48 лет; в прежней версии файла «14Т / 81T», 61 год), и только при совпадении группы
+    stc_ = "stage_group" if GROUPS == "old" else "stage_v3"
+    tol = bad.index[bad.group_match & bad[stc_].astype(str).str.startswith("pending")] if stc_ in bad else []
+    hard = bad.drop(index=tol)
+    if len(hard):
+        raise SystemExit("Клинический файл не совпадает с метаданными s107 по шифру, группе или возрасту: пробы "
+                         + ", ".join(hard.index) + " (см. столбцы code/age в файле и metadata/metadata_s107.csv)")
+    for i in tol:
+        r = rec.loc[i]
+        log(f"ВНИМАНИЕ: № {i}: в клиническом файле шифр «{r.code_clinical}», возраст {r.age_clinical}; в метаданных — "
+            f"«{r.code}», {r.age:g} (используются метаданные). Проба не входит в сравнения стадии и степени; "
+            "рекомендуется исправить клинический файл.")
+    log(f"\nСопоставление по sample_no: {len(rec)} проб основного анализа; шифр (code), группа и возраст совпадают"
+        + (" у всех." if not len(tol) else f" у всех, кроме {', '.join('№ ' + i for i in tol)} (см. выше)."))
     mism = rec[~rec.sex_match]
     if len(mism):
         log("Пол расходится у проб " + ", ".join(f"{i} (файл: {r.sex_clinical}, основной анализ s107 v2: {r.sex})" for i, r in mism.iterrows())
