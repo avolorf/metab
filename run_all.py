@@ -253,7 +253,7 @@ def main():
     log("\nМногомерные модели (повторная CV, отбор признаков внутри фолдов):\n" +
         mv.drop(columns=["most_selected"], errors="ignore").round(3).to_string(index=False))
     for m in C.COMPARE_NORMALIZATIONS:
-        for name in [n for n in ["BC_vs_Control", "BC_vs_PC"] if n in C.COMPARISONS]:
+        for name in [n for n, sp in C.COMPARISONS.items() if sp.get("primary") and sp.get("sex") is None]:
             case, ref = st.comparison_sets(meta, C.COMPARISONS[name])
             X = norm[m][0].loc[case + ref, pool].to_numpy()
             y = np.r_[np.ones(len(case)), np.zeros(len(ref))].astype(int)
@@ -316,14 +316,18 @@ def main():
         from pipeline import pathways
         excl = list(feat_table.index[feat_table.kept & feat_table.compound_category.isin(features.EXPOSURE)])
         pws, sets = [], []
-        for k, name in enumerate([n for n in ["BC_vs_Control", "BC_vs_PC", "PC_vs_Control"] if n in C.COMPARISONS]):
+        # порядок (и начальные значения генератора) для s266/s107 — как раньше; для новой выборки — все её сравнения
+        pw_names = [n for n in ["BC_vs_Control", "BC_vs_PC", "PC_vs_Control"] if n in C.COMPARISONS]
+        pw_names += [n for n, sp in C.COMPARISONS.items() if n not in pw_names and sp.get("sex") is None]
+        for k, name in enumerate(pw_names):
             rf, _, _ = st.run_comparison(L.loc[study], meta, name, C.COMPARISONS[name], cats.compound_category)
             pw, s_ = pathways.run(rf, info, name, out / "pathways" / name, excl, C.SEED + k)
             pws.append(pw)
             sets.append(s_)
             plots.pathways(pw, fig / f"A1_pathways_{name}", f"mummichog: {name}")
-        sheets["pathways_appendix"] = pd.concat(pws)
-        sheets["pathways_settings"] = pd.DataFrame(sets)
+        if pws:
+            sheets["pathways_appendix"] = pd.concat(pws)
+            sheets["pathways_settings"] = pd.DataFrame(sets)
         log("\nПути (mummichog, без экспозиций, BH по путям):\n" + pd.DataFrame(sets).to_string(index=False))
 
     # ------------------------------------------------------------ 8. рисунки
